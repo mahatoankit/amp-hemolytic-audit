@@ -1,0 +1,32 @@
+# Local documentation, LaTeX drafts & notes
+docs/
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Datasets & experimental outputs
+data/
+results/
+*.csv
+*.fasta
+*.pt
+*.pth
+*.safetensors
+
+# Python & uv environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

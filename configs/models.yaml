@@ -1,0 +1,71 @@
+device: auto  # Falls back to CPU automatically on unsupported CUDA architectures (e.g. sm_61)
+
+training:
+  max_epochs: 100
+  batch_size: 32
+  early_stopping_patience: 15
+  grad_clip_norm: 1.0
+  focal_gamma: 2.0
+  huber_delta: 1.0
+
+physchem_et:
+  n_estimators: 500
+  max_depth: [null, 15, 25]
+  min_samples_leaf: [1, 2, 4]
+  max_features: sqrt
+
+esm2_650m_linear:
+  checkpoint: facebook/esm2_t33_650M_UR50D
+  ridge_alphas_logspace: [-3, 4, 20]
+
+textcnn:
+  vocab_size: 22
+  emb_dim: 64
+  kernel_sizes: [3, 4, 5, 7]
+  num_filters: 64
+  fc_dim: 128
+  dropout: 0.5
+  weight_decay: 1.0e-3
+  lr: 1.0e-3
+  max_norm_constraint: 3.0
+
+bilstm_attn:
+  vocab_size: 22
+  emb_dim: 64
+  num_layers: 2
+  hidden_dim: 128
+  attn_dim: 128
+  lstm_dropout: 0.3
+  head_dropout: 0.4
+  weight_decay: 1.0e-3
+  lr: 1.0e-3
+
+esm2_35m_attn_mlp:
+  checkpoint: facebook/esm2_t12_35M_UR50D
+  mlp_dims: [256, 128]
+  dropout: 0.4
+  weight_decay: 1.0e-2
+  lr: 5.0e-4
+  max_epochs: 80
+
+esm2_35m_lora:
+  checkpoint: facebook/esm2_t12_35M_UR50D
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.1
+  target_modules: [query, value]
+  unfreeze_last_n_layers: 4
+  batch_size: 16
+  lr_lora: 5.0e-5
+  lr_head: 5.0e-4
+  max_epochs: 40
+  early_stopping_patience: 10
+
+dual_stream_hemonet:
+  checkpoint: facebook/esm2_t12_35M_UR50D
+  cnn_kernels: [3, 5]
+  stream_dim: 128
+  physchem_dim: 48
+  dropout: 0.4
+  weight_decay: 1.0e-2
+  lr: 5.0e-4
